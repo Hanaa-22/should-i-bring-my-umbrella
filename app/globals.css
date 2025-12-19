@@ -1,26 +1,124 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@font-face {
+  font-family: 'var(--font-undertale)';
+  src: url('/fonts/determination-regular-webfont.woff2') format('woff2'),
+      url('/fonts/determination-regular-webfont.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  cursor: default;
+}
+
+button, a, [role="button"], 
+.interactive,
+.interactive-card,
+.interactive-emoji {
+  cursor: url('https://cur.cursors-4u.net/cursors/cur-2/cur116.cur'), pointer;
+}
+
+.undertale-border {
+  border: 4px solid #000000;
+}
+
+.undertale-shadow {
+  box-shadow: 8px 8px 0px 0px #000000;
+}
+
+.undertale-shadow-hover {
+  box-shadow: 4px 4px 0px 0px #000000;
+}
+
+.undertale-hover {
+  transform: scale(1.05);
+  transition: transform 0.3s ease;
+}
+
+.undertale-card {
+  border: 4px solid #000000;
+  box-shadow: 8px 8px 0px 0px #000000;
+  background: linear-gradient(135deg, rgb(207 250 254 / 0.8) 0%, rgb(191 219 254 / 0.8) 100%);
+  backdrop-filter: blur(4px);
+}
+
+.undertale-card:hover {
+  box-shadow: 4px 4px 0px 0px #000000;
+  transform: scale(1.05);
+  transition: transform 0.3s ease;
+}
+
+@keyframes bounce-undertale {
+  0%, 100% { 
+    transform: translateY(0); 
+  }
+  25% { 
+    transform: translateY(-10px); 
+  }
+  75% { 
+    transform: translateY(-5px); 
+  }
+}
+
+.animate-bounce-undertale {
+  animation: bounce-undertale 2s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 10s linear infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes pulse-undertale {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-pulse-undertale {
+  animation: pulse-undertale 1.5s ease-in-out infinite;
+}
+
+@keyframes bounce-slow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 2s ease-in-out infinite;
+}
+
+* {
+  image-rendering: -moz-crisp-edges;
+  image-rendering: pixelated;
 }
